@@ -47,3 +47,6 @@ Adds provisional root-path rules for Findly and SubmitAITools from diagnostic sa
 
 ## v0.13
 Conservative detail metadata enrichment from product-matched JSON-LD, H1 and meta description; conflicting official links stay unresolved. Existing official links are preserved. Publication evidence and first discovery are shown separately, with a freshness filter. Existing known official products can receive metadata enrichment. No paid APIs, no data deletion. Unit fixtures added but not executed; actual extraction improvement needs runtime validation.
+
+## v0.14
+Default source/browser/detail concurrency 16/3/6, configurable via RADAR_SOURCE_CONCURRENCY, RADAR_BROWSER_CONCURRENCY, RADAR_DETAIL_CONCURRENCY. Concurrent HTTP calls coalesced by URL, per-origin HTTP task concurrency 2, browser work limited and coalesced. Worker pool drains before reporting unexpected failures. Phase timing and request metrics in UI and diagnostics. No paid integrations. No live runtime benchmarks or complete unit-test execution here.

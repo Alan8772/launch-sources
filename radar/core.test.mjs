@@ -43,3 +43,8 @@ test('diagnostic links omit queries and external hosts',()=>assert.deepEqual(lin
 import {dateEvidence,freshness,detailMetadata} from './detail.mjs';
 test('freshness never assumes discovery is publication',()=>{assert.equal(freshness(null),'discovered');assert.equal(dateEvidence('2099-01-01'),null)});
 test('conflicting official links are not accepted',()=>{const html='<main><h1>Demo</h1><script type="application/ld+json">{"@type":"SoftwareApplication","name":"Demo","applicationUrl":"https://demo.example"}</script><a href="https://other.example">Visit Website</a></main>';assert.equal(detailMetadata(html,'https://directory.example/tool/demo','Demo',[],()=>true).url,null)});
+
+import {boundedInt,limiter,coalescer,mapLimit} from './performance.mjs';
+test('concurrency is bounded',async()=>{let n=0,max=0;const run=limiter(2);await Promise.all([1,2,3,4].map(()=>run(async()=>{n++;max=Math.max(n,max);await new Promise(r=>setTimeout(r,5));n--})));assert.equal(max,2)});
+test('coalescing shares only in-flight work',async()=>{const c=coalescer();let calls=0;const task=async()=>++calls;assert.deepEqual(await Promise.all([c.run('x',task),c.run('x',task)]),[1,1]);assert.equal(await c.run('x',task),2);assert.equal(c.stats().reused,1)});
+test('worker pool finishes other jobs before raising failure',async()=>{const finished=[];await assert.rejects(mapLimit([1,2,3],2,async n=>{if(n===1)throw Error('test');finished.push(n)}));assert.deepEqual(finished.sort(),[2,3]);assert.equal(boundedInt('100',16,1,32),16)});
