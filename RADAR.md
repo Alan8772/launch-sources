@@ -32,3 +32,6 @@ Persistent normalized website identities, historical earliest-discovery lookup, 
 
 ## v0.8
 Adds MCP SDK read-only allowlist integration for documented Founder.best get_launches and Uneed get_recent_launches, schema checking and mapping. Other endpoints not blindly called: PeerPush and ScrollLaunch use provisional public HTML adapters, Ufind remains unsupported. Fazier and SaaSHub path rules updated from public pages. AlternativeTo disabled pending permission for automated reuse. No live MCP calls or full source acceptance test performed; argument and response mappings may need adjustment. Existing database preserved; no X/TrustMRR calls. Run npm install then npm start.
+
+## v0.9
+Per-source diagnostic history, failure streaks, scheduled retry backoff, gzip support and diagnostic JSON download. Manual scans still override scheduled backoff. Existing data retained. Live tests pending.
