@@ -16,3 +16,11 @@ import {structuredItems,mergeCandidates} from './core.mjs';
 test('missing URL rejected',()=>assert.equal(canonical(undefined,'https://example.com'),null));
 test('custom path rules',()=>assert.equal(candidate('https://example.com/catalog/foo',['^/catalog/[^/]+$']),true));
 test('structured product list',()=>assert.equal(structuredItems('<script type="application/ld+json">{"@type":"ItemList","itemListElement":[{"item":{"@type":"SoftwareApplication","name":"Tool","url":"/abc"}}]}</script>','https://example.com/latest')[0].title,'Tool'));
+
+import {classifyDomain,scoreOfficial,category} from './intel.mjs';
+test('strong EMD candidate',()=>assert.equal(classifyDomain('https://backgroundremover.com').type,'strong_emd'));
+test('subdomain excluded',()=>assert.equal(classifyDomain('https://app.backgroundremover.com').type,'subdomain'));
+test('public suffix handling',()=>assert.equal(classifyDomain('https://www.photomaker.co.uk').domain,'photomaker.co.uk'));
+test('affiliate signal alone insufficient',()=>assert.equal(scoreOfficial('<a href="https://ads.example/?ref=x" rel="nofollow">Ad</a>','https://directory.example/tool','Photo Maker'),null));
+test('explicit official link',()=>assert.equal(scoreOfficial('<main><a href="https://photomaker.com/?utm_source=x">Visit Website</a></main>','https://directory.example/tool','Photo Maker').url,'https://photomaker.com'));
+test('category',()=>assert.equal(category('AI video maker'),'视频工具'));

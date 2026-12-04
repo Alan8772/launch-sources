@@ -17,3 +17,6 @@ Non-destructive SQLite migration; excludes two known news feeds, separates pendi
 
 ## v0.3
 Run `npm install` and `npm run browser:install` before starting. Adds Playwright fallback for accessible dynamic HTML sources, structured product data extraction, configurable per-source includePatterns in radar/adapters.json, and engine diagnostics. No bypass of access challenges. The first successful scan after rule changes re-baselines newly matched undated URLs to avoid a false spike; existing history is preserved. MCP still requires explicit read-only tool mapping and is not implemented. Adapter file is initially empty; per-site rules and live reliability have not been verified.
+
+## v0.4
+Adds local dictionary-based EMD/PMD candidate classification (not verified search demand), public-suffix parsing, official-link scoring, category rules, and IANA bootstrap RDAP lookup with SQLite cache. Successful registration dates are cached; unknown/error results can be retried after 24 hours. Domain age is not website launch age. X and TrustMRR columns explicitly show not configured. No data deletion; no paid AI. Run npm install then npm start. Tests added but not executed in this environment.
