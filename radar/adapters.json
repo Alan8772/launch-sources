@@ -2,8 +2,10 @@
   "fazier.com": {
     "url": "https://fazier.com/launches/launching-today",
     "includePatterns": [
-      "^/launches/(?!launching-today$)[a-z0-9-]+/?$"
-    ]
+      "^/p/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
   },
   "founder.best": {
     "method": "mcp",
@@ -42,7 +44,9 @@
   "aiagentsdirectory.com": {
     "includePatterns": [
       "^/agent/[a-z0-9-]+/?$"
-    ]
+    ],
+    "strict": true,
+    "ruleVersion": 4
   },
   "altern.ai": {
     "includePatterns": [
@@ -77,5 +81,169 @@
     "includePatterns": [
       "^/projects/[a-z0-9-]+/?$"
     ]
+  },
+  "aihubs.ai": {
+    "includePatterns": [
+      "^/item/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "dododirectory.com": {
+    "includePatterns": [
+      "^/item/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "featuredtool.com": {
+    "includePatterns": [
+      "^/item/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "newtool.site": {
+    "includePatterns": [
+      "^/item/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "saasbison.com": {
+    "includePatterns": [
+      "^/item/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "saasfame.com": {
+    "includePatterns": [
+      "^/item/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "sumodir.com": {
+    "includePatterns": [
+      "^/item/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "toolfame.com": {
+    "includePatterns": [
+      "^/item/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "topaihubs.com": {
+    "includePatterns": [
+      "^/item/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "launchvault.dev": {
+    "includePatterns": [
+      "^/projects/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "openhunts.com": {
+    "includePatterns": [
+      "^/projects/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "tinylaunchpad.com": {
+    "includePatterns": [
+      "^/projects/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "magicbox.tools": {
+    "includePatterns": [
+      "^/ai/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "mossai.org": {
+    "includePatterns": [
+      "^/ai/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "microsaasexamples.com": {
+    "includePatterns": [
+      "^/p/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "businesshunt.co": {
+    "includePatterns": [
+      "^/businesses/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "confettisaas.com": {
+    "includePatterns": [
+      "^/saas/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "toolfio.com": {
+    "includePatterns": [
+      "^/directories/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "aiwith.me": {
+    "includePatterns": [
+      "^/tools/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "curlship.com": {
+    "includePatterns": [
+      "^/l/\\d+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "seektool.ai": {
+    "includePatterns": [
+      "^/fr/ai/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
+  },
+  "1000.tools": {
+    "includePatterns": [
+      "^/(?!about/?$|contact/?$|submit/?$|pricing/?$|login/?$|signup/?$|privacy/?$|terms/?$|blog/?$|news/?$|categories/?$|search/?$|advertise/?$|sitemap/?$|newsletter/?$|faq/?$|help/?$|latest/?$|new/?$|tools/?$|home/?$|trending/?$)[a-z0-9][a-z0-9-]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4,
+    "provisional": true
+  },
+  "buildvoyage.com": {
+    "method": "html",
+    "url": "https://buildvoyage.com/products",
+    "includePatterns": [
+      "^/products/[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 4
   }
 }

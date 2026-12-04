@@ -38,3 +38,6 @@ Per-source diagnostic history, failure streaks, scheduled retry backoff, gzip su
 
 ## v0.10
 Seven provisional source route adapters, malformed RSS recovery, parser versus access-error classification, and same-host URL path samples in diagnostic JSON. Existing database retained. No live scan or unit test execution performed here; adapter success needs a new diagnostic run. No new dependencies or paid APIs.
+
+## v0.11
+Diagnostic-driven strict route filters for 24 sources, including provisional single-segment 1000.tools and BuildVoyage listing endpoint. Updated sources rebaseline when ruleVersion changes; existing database rows are preserved. Rules based on observed URL samples, not verified live page content. No paid APIs. Run a full scan manually to refresh changed sources. Existing historical false positives are not deleted. No runtime tests executed here.
