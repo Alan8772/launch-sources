@@ -35,3 +35,6 @@ Adds MCP SDK read-only allowlist integration for documented Founder.best get_lau
 
 ## v0.9
 Per-source diagnostic history, failure streaks, scheduled retry backoff, gzip support and diagnostic JSON download. Manual scans still override scheduled backoff. Existing data retained. Live tests pending.
+
+## v0.10
+Seven provisional source route adapters, malformed RSS recovery, parser versus access-error classification, and same-host URL path samples in diagnostic JSON. Existing database retained. No live scan or unit test execution performed here; adapter success needs a new diagnostic run. No new dependencies or paid APIs.

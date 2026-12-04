@@ -35,3 +35,7 @@ test('group merges sources and uses all-time first seen',()=>{const key='https:/
 
 import {mcpRows} from './mcp.mjs';
 test('MCP product mapping',()=>{const rows=mcpRows({structuredContent:{products:[{name:'Demo',slug:'demo',website:'https://demo.example',tagline:'A tool'}]}},{detailTemplate:'https://www.founder.best/products/{slug}'},'https://www.founder.best/api/mcp');assert.equal(rows[0].detail,'https://www.founder.best/products/demo');assert.equal(rows[0].official,'https://demo.example')});
+
+import {tolerantFeed,linkSamples} from './core.mjs';
+test('tolerant feed reads RSS entries',()=>{const r=tolerantFeed('<rss><channel><item><title>Example</title><link>https://example.com/tool</link><pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate></item></channel></rss>');assert.equal(r.length,1);assert.equal(r[0].detail,'https://example.com/tool');assert.ok(r[0].published)});
+test('diagnostic links omit queries and external hosts',()=>assert.deepEqual(linkSamples('<a href="/tool/one?secret=abc">One</a><a href="https://elsewhere.example">Else</a>','https://example.com'),['https://example.com/tool/one']));
