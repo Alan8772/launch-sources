@@ -14,3 +14,6 @@ This is an initial implementation, not a verified 130-source integration. Generi
 
 ## v0.2
 Non-destructive SQLite migration; excludes two known news feeds, separates pending official links, adds RSS entity repair, source retries and diagnostic timings. Existing historical records preserved. Generic extraction remains incomplete; MCP and Playwright are not implemented in this revision. No live source validation performed. Dates displayed in Asia/Shanghai.
+
+## v0.3
+Run `npm install` and `npm run browser:install` before starting. Adds Playwright fallback for accessible dynamic HTML sources, structured product data extraction, configurable per-source includePatterns in radar/adapters.json, and engine diagnostics. No bypass of access challenges. The first successful scan after rule changes re-baselines newly matched undated URLs to avoid a false spike; existing history is preserved. MCP still requires explicit read-only tool mapping and is not implemented. Adapter file is initially empty; per-site rules and live reliability have not been verified.

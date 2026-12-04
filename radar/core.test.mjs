@@ -11,3 +11,8 @@ test('news feeds excluded',()=>assert.equal(excluded('aitoolly.com','https://ait
 test('detail description and website',()=>assert.deepEqual(extractDetail('<meta name="description" content="An app"><a href="https://app.example">Visit website ↗</a>','https://dir.example/tool/a'),{url:'https://app.example',description:'An app'}));
 test('rate limits',()=>assert.equal(errorKind(Error('HTTP 429')),'rate_limited'));
 test('malformed RSS ampersand',async()=>{const rows=await feed('<rss version="2.0"><channel><title>Tools</title><link>https://example.com</link><description>Tools</description><item><title>A & B</title><link>https://example.com/tools/a</link></item></channel></rss>');assert.equal(rows[0].title,'A & B')});
+
+import {structuredItems,mergeCandidates} from './core.mjs';
+test('missing URL rejected',()=>assert.equal(canonical(undefined,'https://example.com'),null));
+test('custom path rules',()=>assert.equal(candidate('https://example.com/catalog/foo',['^/catalog/[^/]+$']),true));
+test('structured product list',()=>assert.equal(structuredItems('<script type="application/ld+json">{"@type":"ItemList","itemListElement":[{"item":{"@type":"SoftwareApplication","name":"Tool","url":"/abc"}}]}</script>','https://example.com/latest')[0].title,'Tool'));
