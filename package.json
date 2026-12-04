@@ -1,6 +1,6 @@
 {
   "name": "product-radar",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -17,6 +17,7 @@
     "fast-xml-parser": "^5.3.0",
     "robots-parser": "^3.0.1",
     "playwright": "^1.51.1",
-    "tldts": "^6.1.86"
+    "tldts": "^6.1.86",
+    "@modelcontextprotocol/sdk": "^1.25.0"
   }
 }

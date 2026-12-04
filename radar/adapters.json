@@ -1,1 +1,42 @@
-{}
+{
+  "fazier.com": {
+    "url": "https://fazier.com/launches/launching-today",
+    "includePatterns": [
+      "^/launches/(?!launching-today$)[a-z0-9-]+/?$"
+    ]
+  },
+  "founder.best": {
+    "method": "mcp",
+    "tool": "get_launches",
+    "detailTemplate": "https://www.founder.best/products/{slug}"
+  },
+  "uneed.best": {
+    "method": "mcp",
+    "tool": "get_recent_launches",
+    "detailTemplate": "https://www.uneed.best/tool/{slug}"
+  },
+  "scrolllaunch.com": {
+    "method": "html",
+    "url": "https://www.scrolllaunch.com/",
+    "includePatterns": [
+      "^/products/[a-z0-9-]+/?$"
+    ]
+  },
+  "peerpush.net": {
+    "method": "html",
+    "url": "https://peerpush.com/",
+    "includePatterns": [
+      "^/p/[a-z0-9-]+/?$"
+    ]
+  },
+  "alternativeto.net": {
+    "disabled": true,
+    "reason": "Automated reuse requires permission under site terms"
+  },
+  "saashub.com": {
+    "url": "https://www.saashub.com/new",
+    "includePatterns": [
+      "^/[a-z0-9-]+-alternatives/?$"
+    ]
+  }
+}

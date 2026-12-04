@@ -32,3 +32,6 @@ test('social rows require citations and timestamps',()=>{const now=Date.now();co
 import {productKey,groupProducts} from './identity.mjs';
 test('normalized identity preserves paths',()=>{assert.equal(productKey('http://www.example.com/a?utm_source=x'),'https://example.com/a');assert.notEqual(productKey('https://example.com/a'),productKey('https://example.com/b'))});
 test('group merges sources and uses all-time first seen',()=>{const key='https://example.com';const rows=[{source:'a',id:'1',official:key,first_seen:'2026-12-04'},{source:'b',id:'2',official:'http://www.example.com',first_seen:'2026-12-03'}];const r=groupProducts(rows,new Map([[key,'2026-12-01']]),Boolean);assert.equal(r.length,1);assert.equal(r[0].first_seen,'2026-12-01');assert.deepEqual(r[0].sources,['a','b'])});
+
+import {mcpRows} from './mcp.mjs';
+test('MCP product mapping',()=>{const rows=mcpRows({structuredContent:{products:[{name:'Demo',slug:'demo',website:'https://demo.example',tagline:'A tool'}]}},{detailTemplate:'https://www.founder.best/products/{slug}'},'https://www.founder.best/api/mcp');assert.equal(rows[0].detail,'https://www.founder.best/products/demo');assert.equal(rows[0].official,'https://demo.example')});
