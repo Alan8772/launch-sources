@@ -1,3 +1,6 @@
 node_modules/
 radar-data/
 storage/
+
+.env
+.env.local

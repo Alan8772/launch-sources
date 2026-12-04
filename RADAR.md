@@ -20,3 +20,6 @@ Run `npm install` and `npm run browser:install` before starting. Adds Playwright
 
 ## v0.4
 Adds local dictionary-based EMD/PMD candidate classification (not verified search demand), public-suffix parsing, official-link scoring, category rules, and IANA bootstrap RDAP lookup with SQLite cache. Successful registration dates are cached; unknown/error results can be retried after 24 hours. Domain age is not website launch age. X and TrustMRR columns explicitly show not configured. No data deletion; no paid AI. Run npm install then npm start. Tests added but not executed in this environment.
+
+## v0.5
+Optional paid X discovery via official xAI Responses API and native x_search. Copy .env.example to .env and set XAI_API_KEY locally. The dashboard button requires explicit confirmation; one-hour persisted cooldown. No paid calls on ordinary six-hour scans. Results require a native X citation and a timestamp within 24h; they are model-extracted, not independently verified. Check original posts. Usage stored in social_runs. TrustMRR is deliberately not integrated: its current acceptable use terms prohibit workflows for copying successful startups; see https://trustmrr.com/terms. No live API or local execution tests performed.

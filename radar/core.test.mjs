@@ -24,3 +24,7 @@ test('public suffix handling',()=>assert.equal(classifyDomain('https://www.photo
 test('affiliate signal alone insufficient',()=>assert.equal(scoreOfficial('<a href="https://ads.example/?ref=x" rel="nofollow">Ad</a>','https://directory.example/tool','Photo Maker'),null));
 test('explicit official link',()=>assert.equal(scoreOfficial('<main><a href="https://photomaker.com/?utm_source=x">Visit Website</a></main>','https://directory.example/tool','Photo Maker').url,'https://photomaker.com'));
 test('category',()=>assert.equal(category('AI video maker'),'视频工具'));
+
+import {postId,parseSocialResponse} from './social.mjs';
+test('X links strict host',()=>{assert.equal(postId('https://x.com/a/status/123'),'123');assert.equal(postId('https://fake.example/a/status/123'),null)});
+test('social rows require citations and timestamps',()=>{const now=Date.now();const row={product:'Example',post_url:'https://x.com/a/status/123',published_at:new Date(now-1000).toISOString(),evidence:'revenue_claim',amount:'$300'};const body={output:[{content:[{type:'output_text',text:JSON.stringify({posts:[row]}),annotations:[{url:row.post_url}]}]}]};assert.equal(parseSocialResponse(body,now).length,1);body.output[0].content[0].annotations=[];assert.equal(parseSocialResponse(body,now).length,0)});
