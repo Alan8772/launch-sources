@@ -38,5 +38,44 @@
     "includePatterns": [
       "^/[a-z0-9-]+-alternatives/?$"
     ]
+  },
+  "aiagentsdirectory.com": {
+    "includePatterns": [
+      "^/agent/[a-z0-9-]+/?$"
+    ]
+  },
+  "altern.ai": {
+    "includePatterns": [
+      "^/ai/[a-z0-9-]+/?$"
+    ]
+  },
+  "goodaitools.com": {
+    "includePatterns": [
+      "^/ai/[a-z0-9-]+/?$"
+    ]
+  },
+  "launchboosts.com": {
+    "includePatterns": [
+      "^/project/[a-z0-9-]+/?$"
+    ]
+  },
+  "futuretools.io": {
+    "method": "html",
+    "url": "https://futuretools.io/newly-added",
+    "includePatterns": [
+      "^/tools/[a-z0-9-]+/?$"
+    ]
+  },
+  "turbo0.com": {
+    "includePatterns": [
+      "^/item/[a-z0-9-]+/?$"
+    ]
+  },
+  "tinyhunt.dev": {
+    "method": "html",
+    "url": "https://tinyhunt.dev/",
+    "includePatterns": [
+      "^/projects/[a-z0-9-]+/?$"
+    ]
   }
 }
