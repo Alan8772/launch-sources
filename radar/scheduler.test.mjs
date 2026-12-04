@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {adapterSignature,shouldScan} from './scheduler.mjs';
+const source={name:'1000.tools',url:'https://1000.tools/sitemap.xml',method:'sitemap'},cfg={ruleVersion:4,includePatterns:['^/[a-z-]+$']},now=Date.parse('2026-12-04T15:06:00Z');
+const old={status:'error',fail_streak:2,retry_at:'2026-12-04T16:18:00Z',rule_version:0};
+test('old failed source with upgraded rule runs immediately',()=>assert.equal(shouldScan('scheduled',source,old,cfg,null,now),true));
+test('same attempted revision retains backoff even after failure',()=>assert.equal(shouldScan('scheduled',source,{...old,attempt_signature:adapterSignature(source,cfg)},cfg,null,now),false));
+test('changed configuration runs even with same rule version',()=>assert.equal(shouldScan('scheduled',source,{...old,attempt_signature:adapterSignature(source,cfg)},{...cfg,includePatterns:['^/item/[^/]+$']},null,now),true));
+test('manual all and failed bypass retry schedule',()=>{for(const mode of ['all','failed'])assert.equal(shouldScan(mode,source,{...old,attempt_signature:adapterSignature(source,cfg)},cfg,null,now),true)});
+test('changed mode does not retry already attempted rules',()=>assert.equal(shouldScan('changed',source,{...old,attempt_signature:adapterSignature(source,cfg)},cfg,null,now),false));
+test('due failures resume normally',()=>assert.equal(shouldScan('scheduled',source,{...old,attempt_signature:adapterSignature(source,cfg)},cfg,null,now+7200000),true));
+test('unversioned source migration gets one attempt',()=>assert.equal(shouldScan('scheduled',source,old,{},null,now),true));
+test('resolve and intel never collect sources',()=>{for(const mode of ['resolve','intel'])assert.equal(shouldScan(mode,source,old,cfg,null,now),false)});

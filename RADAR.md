@@ -50,3 +50,6 @@ Conservative detail metadata enrichment from product-matched JSON-LD, H1 and met
 
 ## v0.14
 Default source/browser/detail concurrency 16/3/6, configurable via RADAR_SOURCE_CONCURRENCY, RADAR_BROWSER_CONCURRENCY, RADAR_DETAIL_CONCURRENCY. Concurrent HTTP calls coalesced by URL, per-origin HTTP task concurrency 2, browser work limited and coalesced. Worker pool drains before reporting unexpected failures. Phase timing and request metrics in UI and diagnostics. No paid integrations. No live runtime benchmarks or complete unit-test execution here.
+
+## v0.15
+Fixes stale failure backoff suppressing updated adapters. Separate attempted configuration fingerprint from last successful baseline version; each changed configuration is tried once regardless of previous failure streak, then normal backoff resumes. First upgrade rechecks all sources including previously failed sources (excluded sources remain excluded). Diagnostics include current configuration signature, last attempted signature and run ID, effective URL, latest scan record. No data deletion. Scheduler regression tests provided. Full live network acceptance remains pending.

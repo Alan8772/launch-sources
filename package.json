@@ -1,12 +1,13 @@
 {
   "name": "product-radar",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node radar/server.mjs",
-    "test": "node --test radar/core.test.mjs",
-    "browser:install": "playwright install chromium"
+    "test": "node --test radar/*.test.mjs",
+    "browser:install": "playwright install chromium",
+    "test:scheduler": "node --test radar/scheduler.test.mjs"
   },
   "engines": {
     "node": ">=22.13"
