@@ -5,3 +5,9 @@ test('filters',()=>{assert.equal(candidate('https://example.com/tools/a'),true);
 test('html',()=>assert.equal(html('<a href="/tools/a">A</a>','https://example.com').length,1));
 test('official',()=>assert.equal(official('<a href="https://app.example">Visit Website</a>','https://dir.example/tool/a'),'https://app.example'));
 test('HN',()=>assert.equal(jsonItems('{"hits":[{"objectID":"1","url":"https://app.example","title":"Show HN"}]}','hn_api','https://hn.algolia.com')[0].official,'https://app.example'));
+
+import {excluded,extractDetail,feed,errorKind} from './core.mjs';
+test('news feeds excluded',()=>assert.equal(excluded('aitoolly.com','https://aitoolly.com/ai-news/a'),true));
+test('detail description and website',()=>assert.deepEqual(extractDetail('<meta name="description" content="An app"><a href="https://app.example">Visit website ↗</a>','https://dir.example/tool/a'),{url:'https://app.example',description:'An app'}));
+test('rate limits',()=>assert.equal(errorKind(Error('HTTP 429')),'rate_limited'));
+test('malformed RSS ampersand',async()=>{const rows=await feed('<rss version="2.0"><channel><title>Tools</title><link>https://example.com</link><description>Tools</description><item><title>A & B</title><link>https://example.com/tools/a</link></item></channel></rss>');assert.equal(rows[0].title,'A & B')});

@@ -11,3 +11,6 @@ npm start
 Open http://localhost:8787. First run establishes a baseline; recent dated items may appear immediately. Leave the process running for scans every six hours. SQLite lives in radar-data/. No GitHub Actions or AI API.
 
 This is an initial implementation, not a verified 130-source integration. Generic HTML and sitemap path rules require per-site validation, MCP endpoints are explicitly unsupported, no browser fallback yet, and JSON schema assumptions need checking. Only explicitly identified external official URLs are shown as such. Source errors remain visible. Do not expose the local server publicly. Respect source terms and robots.txt. Existing source catalog and MIT attribution remain intact.
+
+## v0.2
+Non-destructive SQLite migration; excludes two known news feeds, separates pending official links, adds RSS entity repair, source retries and diagnostic timings. Existing historical records preserved. Generic extraction remains incomplete; MCP and Playwright are not implemented in this revision. No live source validation performed. Dates displayed in Asia/Shanghai.
