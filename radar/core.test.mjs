@@ -28,3 +28,7 @@ test('category',()=>assert.equal(category('AI video maker'),'视频工具'));
 import {postId,parseSocialResponse} from './social.mjs';
 test('X links strict host',()=>{assert.equal(postId('https://x.com/a/status/123'),'123');assert.equal(postId('https://fake.example/a/status/123'),null)});
 test('social rows require citations and timestamps',()=>{const now=Date.now();const row={product:'Example',post_url:'https://x.com/a/status/123',published_at:new Date(now-1000).toISOString(),evidence:'revenue_claim',amount:'$300'};const body={output:[{content:[{type:'output_text',text:JSON.stringify({posts:[row]}),annotations:[{url:row.post_url}]}]}]};assert.equal(parseSocialResponse(body,now).length,1);body.output[0].content[0].annotations=[];assert.equal(parseSocialResponse(body,now).length,0)});
+
+import {productKey,groupProducts} from './identity.mjs';
+test('normalized identity preserves paths',()=>{assert.equal(productKey('http://www.example.com/a?utm_source=x'),'https://example.com/a');assert.notEqual(productKey('https://example.com/a'),productKey('https://example.com/b'))});
+test('group merges sources and uses all-time first seen',()=>{const key='https://example.com';const rows=[{source:'a',id:'1',official:key,first_seen:'2026-12-04'},{source:'b',id:'2',official:'http://www.example.com',first_seen:'2026-12-03'}];const r=groupProducts(rows,new Map([[key,'2026-12-01']]),Boolean);assert.equal(r.length,1);assert.equal(r[0].first_seen,'2026-12-01');assert.deepEqual(r[0].sources,['a','b'])});

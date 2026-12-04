@@ -26,3 +26,6 @@ Optional paid X discovery via official xAI Responses API and native x_search. Co
 
 ## v0.6
 X and TrustMRR are deferred. Social API routes and UI removed from active runtime; historical social tables and module retained. No paid calls. Adds persisted scan history, pending-link retry cooldown, 30-day view, category and age/EMD sorting, source status filter and CSV export. No database deletion. Live source adapters and MCP still require verification. No live execution test performed.
+
+## v0.7
+Persistent normalized website identities, historical earliest-discovery lookup, saved/read/unread marks, saved history view, official link evidence, expanded local EMD vocabulary. Existing tables retained. No X or TrustMRR calls. Source-specific adapter file remains unverified; no MCP integration or live execution test in this revision.
