@@ -1,10 +1,10 @@
 {
   "name": "product-radar",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node --env-file-if-exists=.env radar/server.mjs",
+    "start": "node radar/server.mjs",
     "test": "node --test radar/core.test.mjs",
     "browser:install": "playwright install chromium"
   },

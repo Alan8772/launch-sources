@@ -23,3 +23,6 @@ Adds local dictionary-based EMD/PMD candidate classification (not verified searc
 
 ## v0.5
 Optional paid X discovery via official xAI Responses API and native x_search. Copy .env.example to .env and set XAI_API_KEY locally. The dashboard button requires explicit confirmation; one-hour persisted cooldown. No paid calls on ordinary six-hour scans. Results require a native X citation and a timestamp within 24h; they are model-extracted, not independently verified. Check original posts. Usage stored in social_runs. TrustMRR is deliberately not integrated: its current acceptable use terms prohibit workflows for copying successful startups; see https://trustmrr.com/terms. No live API or local execution tests performed.
+
+## v0.6
+X and TrustMRR are deferred. Social API routes and UI removed from active runtime; historical social tables and module retained. No paid calls. Adds persisted scan history, pending-link retry cooldown, 30-day view, category and age/EMD sorting, source status filter and CSV export. No database deletion. Live source adapters and MCP still require verification. No live execution test performed.
