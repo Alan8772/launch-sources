@@ -53,3 +53,6 @@ Default source/browser/detail concurrency 16/3/6, configurable via RADAR_SOURCE_
 
 ## v0.15
 Fixes stale failure backoff suppressing updated adapters. Separate attempted configuration fingerprint from last successful baseline version; each changed configuration is tried once regardless of previous failure streak, then normal backoff resumes. First upgrade rechecks all sources including previously failed sources (excluded sources remain excluded). Diagnostics include current configuration signature, last attempted signature and run ID, effective URL, latest scan record. No data deletion. Scheduler regression tests provided. Full live network acceptance remains pending.
+
+## v0.16 (review branch)
+Replace custom HTTP and browser transports with Crawlee 3.18 HttpCrawler and PlaywrightCrawler, per-run RequestQueue, framework retries and AutoscaledPool. Preserve business orchestration and SQLite. Local integration test added; not executed here. Do not merge before running npm install, npm run test:engine, npm test and a live scan against a copy of the database. Robots handling and redirect behavior require acceptance testing. No X/TrustMRR.

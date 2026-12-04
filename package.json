@@ -1,13 +1,14 @@
 {
   "name": "product-radar",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node radar/server.mjs",
     "test": "node --test radar/*.test.mjs",
     "browser:install": "playwright install chromium",
-    "test:scheduler": "node --test radar/scheduler.test.mjs"
+    "test:scheduler": "node --test radar/scheduler.test.mjs",
+    "test:engine": "node --test radar/engine.test.mjs"
   },
   "engines": {
     "node": ">=22.13"
@@ -19,6 +20,7 @@
     "robots-parser": "^3.0.1",
     "playwright": "^1.51.1",
     "tldts": "^6.1.86",
-    "@modelcontextprotocol/sdk": "^1.25.0"
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "crawlee": "~3.18.0"
   }
 }
