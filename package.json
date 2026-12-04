@@ -1,0 +1,19 @@
+{
+  "name": "product-radar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node radar/server.mjs",
+    "test": "node --test radar/core.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "rss-parser": "^3.13.0",
+    "fast-xml-parser": "^5.3.0",
+    "robots-parser": "^3.0.1"
+  }
+}
