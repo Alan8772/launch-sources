@@ -39,3 +39,7 @@ test('MCP product mapping',()=>{const rows=mcpRows({structuredContent:{products:
 import {tolerantFeed,linkSamples} from './core.mjs';
 test('tolerant feed reads RSS entries',()=>{const r=tolerantFeed('<rss><channel><item><title>Example</title><link>https://example.com/tool</link><pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate></item></channel></rss>');assert.equal(r.length,1);assert.equal(r[0].detail,'https://example.com/tool');assert.ok(r[0].published)});
 test('diagnostic links omit queries and external hosts',()=>assert.deepEqual(linkSamples('<a href="/tool/one?secret=abc">One</a><a href="https://elsewhere.example">Else</a>','https://example.com'),['https://example.com/tool/one']));
+
+import {dateEvidence,freshness,detailMetadata} from './detail.mjs';
+test('freshness never assumes discovery is publication',()=>{assert.equal(freshness(null),'discovered');assert.equal(dateEvidence('2099-01-01'),null)});
+test('conflicting official links are not accepted',()=>{const html='<main><h1>Demo</h1><script type="application/ld+json">{"@type":"SoftwareApplication","name":"Demo","applicationUrl":"https://demo.example"}</script><a href="https://other.example">Visit Website</a></main>';assert.equal(detailMetadata(html,'https://directory.example/tool/demo','Demo',[],()=>true).url,null)});

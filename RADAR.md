@@ -44,3 +44,6 @@ Diagnostic-driven strict route filters for 24 sources, including provisional sin
 
 ## v0.12
 Adds provisional root-path rules for Findly and SubmitAITools from diagnostic samples, provisional AI Directories listing rule, excludes Toolfio directory listings, and reversible rule_hidden quarantine for known old route mismatches on Fazier, AIWithMe, ConfettiSaaS, AI Agents Directory and BuildVoyage. No rows deleted. Adds changed-rule scan button. No runtime tests executed; new routes and sample classifications need live validation. X/TrustMRR remain disabled.
+
+## v0.13
+Conservative detail metadata enrichment from product-matched JSON-LD, H1 and meta description; conflicting official links stay unresolved. Existing official links are preserved. Publication evidence and first discovery are shown separately, with a freshness filter. Existing known official products can receive metadata enrichment. No paid APIs, no data deletion. Unit fixtures added but not executed; actual extraction improvement needs runtime validation.
