@@ -41,3 +41,6 @@ Seven provisional source route adapters, malformed RSS recovery, parser versus a
 
 ## v0.11
 Diagnostic-driven strict route filters for 24 sources, including provisional single-segment 1000.tools and BuildVoyage listing endpoint. Updated sources rebaseline when ruleVersion changes; existing database rows are preserved. Rules based on observed URL samples, not verified live page content. No paid APIs. Run a full scan manually to refresh changed sources. Existing historical false positives are not deleted. No runtime tests executed here.
+
+## v0.12
+Adds provisional root-path rules for Findly and SubmitAITools from diagnostic samples, provisional AI Directories listing rule, excludes Toolfio directory listings, and reversible rule_hidden quarantine for known old route mismatches on Fazier, AIWithMe, ConfettiSaaS, AI Agents Directory and BuildVoyage. No rows deleted. Adds changed-rule scan button. No runtime tests executed; new routes and sample classifications need live validation. X/TrustMRR remain disabled.

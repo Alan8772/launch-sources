@@ -5,7 +5,8 @@
       "^/p/[^/?#]+/?$"
     ],
     "strict": true,
-    "ruleVersion": 4
+    "ruleVersion": 4,
+    "quarantineLegacy": true
   },
   "founder.best": {
     "method": "mcp",
@@ -46,7 +47,8 @@
       "^/agent/[a-z0-9-]+/?$"
     ],
     "strict": true,
-    "ruleVersion": 4
+    "ruleVersion": 4,
+    "quarantineLegacy": true
   },
   "altern.ai": {
     "includePatterns": [
@@ -199,21 +201,25 @@
       "^/saas/[^/?#]+/?$"
     ],
     "strict": true,
-    "ruleVersion": 4
+    "ruleVersion": 4,
+    "quarantineLegacy": true
   },
   "toolfio.com": {
     "includePatterns": [
       "^/directories/[^/?#]+/?$"
     ],
     "strict": true,
-    "ruleVersion": 4
+    "ruleVersion": 5,
+    "disabled": true,
+    "reason": "Observed directory listings, not direct product launches"
   },
   "aiwith.me": {
     "includePatterns": [
       "^/tools/[^/?#]+/?$"
     ],
     "strict": true,
-    "ruleVersion": 4
+    "ruleVersion": 4,
+    "quarantineLegacy": true
   },
   "curlship.com": {
     "includePatterns": [
@@ -244,6 +250,33 @@
       "^/products/[^/?#]+/?$"
     ],
     "strict": true,
-    "ruleVersion": 4
+    "ruleVersion": 4,
+    "quarantineLegacy": true
+  },
+  "findly.tools": {
+    "includePatterns": [
+      "^/(?!(about|about-us|contact|contact-us|submit|submit-tool|submit-ai-tool|pricing|login|signup|sign-in|sign-up|register|privacy|privacy-policy|terms|terms-of-service|blog|news|categories|category|search|advertise|sitemap|newsletter|faq|help|latest|new|tools|home|trending|deals|recent-ai-tools|findly-pro|changelog|leaderboard|affiliate|affiliates|explore)/?$)[a-z0-9][a-z0-9-]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 5,
+    "provisional": true
+  },
+  "submitaitools.org": {
+    "includePatterns": [
+      "^/(?!(about|about-us|contact|contact-us|submit|submit-tool|submit-ai-tool|pricing|login|signup|sign-in|sign-up|register|privacy|privacy-policy|terms|terms-of-service|blog|news|categories|category|search|advertise|sitemap|newsletter|faq|help|latest|new|tools|home|trending|deals|recent-ai-tools|findly-pro|changelog|leaderboard|affiliate|affiliates|explore)/?$)[a-z0-9][a-z0-9-]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 5,
+    "provisional": true
+  },
+  "aidirectori.es": {
+    "method": "html",
+    "url": "https://www.aidirectori.es/ai-tools",
+    "includePatterns": [
+      "^/ai-tools/(?!alternatives/?$|categories/?$|tags/?$|deals/?$|acquire/?$|affiliates/?$)[^/?#]+/?$"
+    ],
+    "strict": true,
+    "ruleVersion": 5,
+    "provisional": true
   }
 }
