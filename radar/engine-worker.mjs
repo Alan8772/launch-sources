@@ -5,7 +5,7 @@ import {canonical} from './core.mjs';
 
 // A crawl session owns two Crawlee queues. SQLite remains the durable business store.
 // Only pending callers are tracked here; Crawlee owns dispatch, retries and concurrency.
-async function createEngine({limits,agent='ProductRadar/0.17'}){
+async function createEngine({limits,agent='ProductRadar/0.18'}){
  const config=new Configuration({persistStorage:false,purgeOnStart:false});
  const channels=[];
  async function channel(browser){
@@ -20,7 +20,7 @@ async function createEngine({limits,agent='ProductRadar/0.17'}){
   new HttpCrawler({...common,additionalMimeTypes:['application/rss+xml','application/atom+xml','application/gzip','application/x-gzip','application/octet-stream','text/plain'],ignoreHttpErrorStatusCodes:[401,403,404,429],preNavigationHooks:[async(_ctx,options)=>{options.headers={...options.headers,'User-Agent':agent}}],requestHandler:async({request,response,body})=>{check(response.statusCode,request);const bytes=Buffer.isBuffer(body)?body:Buffer.from(body);if(bytes.length>32*1024*1024){request.noRetry=true;throw Error('Response exceeds size cap')}const text=(bytes[0]===31&&bytes[1]===139?gunzipSync(bytes,{maxOutputLength:64*1024*1024}):bytes).toString('utf8');settle(request.uniqueKey,null,text)}},config);
   // Run starts only after the first request has entered the queue.
   let running;
-  function start(){if(!running)running=crawler.run().catch(error=>{runError=error;for(const key of [...pending.keys()])settle(key,error)})}
+  function start(){if(!running)running=crawler.run().then(()=>{if(!closed)throw Error('Crawler worker stopped unexpectedly')}).catch(error=>{runError=error;for(const key of [...pending.keys()])settle(key,error)})}
   function get(url){if(closed||runError)return Promise.reject(runError||Error('Crawler closed'));const key=typeof url==='string'&&canonical(url)?url:null;if(!key)return Promise.reject(Error('Invalid URL'));const old=[...pending.values()].find(x=>x.url===key);if(old){reused++;return old.promise}
    const uniqueKey=randomUUID();let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});pending.set(uniqueKey,{url:key,promise,resolve,reject});taskCount++;
    queue.addRequest({url:key,uniqueKey}).then(start,e=>settle(uniqueKey,e));return promise;

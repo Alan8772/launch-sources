@@ -59,3 +59,6 @@ Replace custom HTTP and browser transports with Crawlee 3.18 HttpCrawler and Pla
 
 ## v0.17
 Each scan creates an isolated Node subprocess hosting Crawlee. A real loopback HTTP probe runs before sources are checked, preventing bulk source status corruption on startup failure. Fatal worker errors and timeouts abort the affected scan without overwriting unprocessed source statuses; error stacks are retained. Next scheduled/manual scan starts a fresh process. Old stack-overflow failures retry on upgrade. Three-session integration regression test added. Root cause within Crawlee is not proven by the supplied diagnostic; process isolation addresses suspected cross-run state. Runtime tests remain unexecuted in the editing environment.
+
+## v0.18
+Single-flight automatic worker recovery: one replacement per scan, concurrent callers share the replacement, affected requests replay once, normal HTTP errors never trigger process restart. Retains source status on persistent fatal failure. Recovery events exposed in diagnostics. No dependency or adapter changes. Regression fixtures added, actual Crawlee/network integration not yet verified in this environment.
