@@ -62,3 +62,6 @@ Each scan creates an isolated Node subprocess hosting Crawlee. A real loopback H
 
 ## v0.18
 Single-flight automatic worker recovery: one replacement per scan, concurrent callers share the replacement, affected requests replay once, normal HTTP errors never trigger process restart. Retains source status on persistent fatal failure. Recovery events exposed in diagnostics. No dependency or adapter changes. Regression fixtures added, actual Crawlee/network integration not yet verified in this environment.
+
+### v0.18 recovery hotfix
+A failed replacement probe previously allowed the next caller to create a third worker. Terminal failures are now latched for the rest of the scan. Reproduced with a dependency-free regression fixture on Node 22.16.0: before 3/4 pass, after 4/4 pass. Full Crawlee integration remains unverified.
