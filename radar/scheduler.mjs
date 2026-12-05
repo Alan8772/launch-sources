@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-export const ENGINE_REVISION=2;
+export const ENGINE_REVISION=3;
 export function adapterSignature(source,cfg={}){return createHash('sha256').update(JSON.stringify([ENGINE_REVISION,source.url,source.method,cfg])).digest('hex')}
 export function shouldScan(mode,source,row,cfg={},name=null,now=Date.now()){
  if(mode==='resolve'||mode==='intel')return false;

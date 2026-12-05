@@ -56,3 +56,6 @@ Fixes stale failure backoff suppressing updated adapters. Separate attempted con
 
 ## v0.16 (review branch)
 Replace custom HTTP and browser transports with Crawlee 3.18 HttpCrawler and PlaywrightCrawler, per-run RequestQueue, framework retries and AutoscaledPool. Preserve business orchestration and SQLite. Local integration test added; not executed here. Do not merge before running npm install, npm run test:engine, npm test and a live scan against a copy of the database. Robots handling and redirect behavior require acceptance testing. No X/TrustMRR.
+
+## v0.17
+Each scan creates an isolated Node subprocess hosting Crawlee. A real loopback HTTP probe runs before sources are checked, preventing bulk source status corruption on startup failure. Fatal worker errors and timeouts abort the affected scan without overwriting unprocessed source statuses; error stacks are retained. Next scheduled/manual scan starts a fresh process. Old stack-overflow failures retry on upgrade. Three-session integration regression test added. Root cause within Crawlee is not proven by the supplied diagnostic; process isolation addresses suspected cross-run state. Runtime tests remain unexecuted in the editing environment.
