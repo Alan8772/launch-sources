@@ -65,3 +65,6 @@ Single-flight automatic worker recovery: one replacement per scan, concurrent ca
 
 ### v0.18 recovery hotfix
 A failed replacement probe previously allowed the next caller to create a third worker. Terminal failures are now latched for the rest of the scan. Reproduced with a dependency-free regression fixture on Node 22.16.0: before 3/4 pass, after 4/4 pass. Full Crawlee integration remains unverified.
+
+## v0.18.1
+UI now exposes scan submission errors (including HTTP 409), initialization and engine failures, restores source table, and adds cooperative stop. Stop closes the engine; already executing independent MCP/RDAP calls may take until their timeout to drain. MCP handshake gets explicit timeout. Not runtime validated here.
